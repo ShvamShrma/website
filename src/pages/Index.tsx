@@ -12,27 +12,38 @@ const Navbar = () => (
     transition={{ duration: 0.5 }}
     className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border/50"
   >
-    <div className="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div className="relative max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <Globe className="h-6 w-6 text-primary" />
-        <span className="text-lg font-serif font-semibold text-foreground tracking-tight">
-          Namaste<span className="text-primary">Europe</span>
+        <Globe className="h-6 w-6 text-[#F59E0B]" />
+        <span className="font-serif text-[1.65rem] leading-none font-semibold tracking-[-0.015em] text-foreground">
+          <span className="lowercase">namast</span>
+          <span className="text-emerald-500">E</span>
+          <span>urope</span>
         </span>
       </div>
-      <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-        <a href="#languages" className="hover:text-foreground transition-colors duration-200">Languages</a>
-        <a href="#features" className="hover:text-foreground transition-colors duration-200">How it Works</a>
-        <a href="#testimonials" className="hover:text-foreground transition-colors duration-200">Stories</a>
-        <a href="#pricing" className="hover:text-foreground transition-colors duration-200">Pricing</a>
+
+      {/* Center: nav links + appointment */}
+      <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 text-sm font-medium text-muted-foreground">
+          <a href="#languages" className="hover:text-foreground transition-colors duration-200">Languages</a>
+          <a href="#features" className="hover:text-foreground transition-colors duration-200">How it Works</a>
+          <a href="#testimonials" className="hover:text-foreground transition-colors duration-200">Stories</a>
+          <a href="#pricing" className="hover:text-foreground transition-colors duration-200">Pricing</a>
+          <Button
+            size="sm"
+            className="rounded-full px-6 font-semibold bg-[#FFF2E2] text-[#F59E0B] hover:bg-[#FFE3C4] shadow-none"
+          >
+            Book an Appointment
+          </Button>
       </div>
-      <div className="flex items-center gap-3">
-        <Button variant="ghost" size="sm" className="hidden sm:inline-flex text-muted-foreground hover:text-foreground">
-          Sign In
-        </Button>
-        <Button size="sm" className="rounded-full px-5 font-semibold shadow-card hover:shadow-elevated transition-shadow duration-300">
-          Get Started Free
-        </Button>
-      </div>
+
+      {/* Right: extreme-right Sign In */}
+      <Button
+        variant="ghost"
+        size="sm"
+        className="hidden md:inline-flex text-muted-foreground hover:text-foreground"
+      >
+        Sign In
+      </Button>
     </div>
   </motion.nav>
 );
@@ -281,13 +292,13 @@ const MeetTheFounderSection = () => (
           <img src={founderImage} alt="Vikrant Mangal" className="relative z-10 w-full h-[400px] sm:h-[450px] object-cover rounded-[2rem] shadow-2xl border-4 border-white" />
           
           {/* Badges */}
-          <div className="absolute -bottom-6 -left-4 sm:-left-12 z-20 flex flex-col gap-3">
-             <div className="flex gap-4">
-               <div className="bg-white/95 backdrop-blur-md px-4 py-2 rounded-2xl shadow-lg border border-border/50 flex items-center gap-2 transition-transform hover:scale-105 duration-300">
+          <div className="relative mt-6 z-20 flex flex-col gap-3">
+             <div className="flex flex-wrap gap-3 sm:gap-4">
+               <div className="bg-white/95 backdrop-blur-md px-4 py-2 rounded-2xl shadow-lg border border-border/50 flex items-center gap-2 transition-transform hover:scale-105 duration-300 w-fit">
                  <Building2 className="w-4 h-4 text-[#FDBA74]" />
                  <span className="text-sm font-semibold text-gray-800">Mercedes-Benz AG</span>
                </div>
-               <div className="bg-white/95 backdrop-blur-md px-4 py-2 rounded-2xl shadow-lg border border-border/50 flex items-center gap-2 transition-transform hover:scale-105 duration-300">
+               <div className="bg-white/95 backdrop-blur-md px-4 py-2 rounded-2xl shadow-lg border border-border/50 flex items-center gap-2 transition-transform hover:scale-105 duration-300 w-fit">
                  <CheckCircle className="w-4 h-4 text-[#FDBA74]" />
                  <span className="text-sm font-semibold text-gray-800">German Citizen</span>
                </div>
